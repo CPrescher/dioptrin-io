@@ -156,12 +156,28 @@ impl Image {
             )));
         }
 
-        let photometric_interpretation = tag_reader
+        let photometric_interpretation = match tag_reader
             .find_tag(Tag::PhotometricInterpretation)?
             .map(Value::into_u16)
             .transpose()?
-            .and_then(PhotometricInterpretation::from_u16)
-            .ok_or(TiffUnsupportedError::UnknownInterpretation)?;
+        {
+            Some(v) => PhotometricInterpretation::from_u16(v)
+                .ok_or(TiffUnsupportedError::UnknownInterpretation)?,
+            None => {
+                // Scientific detector TIFFs (e.g. PerkinElmer XRD frames) may omit
+                // PhotometricInterpretation on single-channel scalar images.
+                let samples: u16 = tag_reader
+                    .find_tag(Tag::SamplesPerPixel)?
+                    .map(Value::into_u16)
+                    .transpose()?
+                    .unwrap_or(1);
+                if samples == 1 {
+                    PhotometricInterpretation::BlackIsZero
+                } else {
+                    return Err(TiffUnsupportedError::UnknownInterpretation.into());
+                }
+            }
+        };
 
         // Try to parse both the compression method and the number, format, and bits of the included samples.
         // If they are not explicitly specified, those tags are reset to their default values and not carried from previous images.
