@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.4.4 — 2026-11-29 (Rust source)
+
+- Default missing `PhotometricInterpretation` (TIFF tag 262) on single-channel
+  scalar TIFFs to `BlackIsZero` (`1`), matching `src/tiff.rs` and allowing
+  legacy scientific detector frames (such as older PerkinElmer XRD TIFFs) to
+  open cleanly. Multi-channel images without `PhotometricInterpretation` and
+  explicit unknown values still return `UnknownInterpretation`.
+
 ## 0.4.3 — 2026-11-22 (Rust source)
 
 - Read 32-bit integer TIFFs from Varex ngMultiXRD (`Software` tag) without a
