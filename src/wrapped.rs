@@ -425,7 +425,7 @@ impl Reader {
     pub fn source_bindings(&self) -> Result<Vec<crate::SourceBinding>, Error> {
         self.check_sources()?;
         let mut bindings = vec![self.source.binding().clone()];
-        let decoded = std::fs::canonicalize(self.source.path())?;
+        let decoded = crate::source::canonicalize_existing(self.source.path())?;
         let extra: &[crate::SourceBinding] = match &self.backend {
             Backend::Edf(r) => r.source_bindings(),
             #[cfg(feature = "hdf5")]
