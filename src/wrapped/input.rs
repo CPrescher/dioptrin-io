@@ -326,7 +326,7 @@ impl Input {
         fill: crate::hdf5::typed::UnmappedRegions,
     ) -> Result<Reader, Error> {
         self.source.check()?;
-        if std::fs::canonicalize(self.source.path())? != contracts.root() {
+        if crate::source::canonicalize_existing(self.source.path())? != contracts.root() {
             return Err(Error(
                 "HDF5 source contract belongs to a different input".into(),
             ));

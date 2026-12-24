@@ -57,7 +57,9 @@ impl Sources {
         policy: ExternalLinks,
         origin: Option<&Path>,
     ) -> Result<Self, Error> {
-        let origin = origin.map(std::fs::canonicalize).transpose()?;
+        let origin = origin
+            .map(crate::source::canonicalize_existing)
+            .transpose()?;
         if origin.as_ref().is_some_and(|p| !p.is_dir()) {
             return Err(Error("HDF5 root origin must be a directory".into()));
         }
@@ -133,7 +135,7 @@ impl Sources {
         let handle = OsFile::open(&snapshot.path)?;
         snapshot.check_handle(&handle).map_err(Error)?;
         let h5 = File::open(&snapshot.path)?;
-        if std::fs::canonicalize(h5.filename())? != snapshot.path {
+        if crate::source::canonicalize_existing(h5.filename())? != snapshot.path {
             return Err(Error("HDF5 opened an unexpected source file".into()));
         }
         snapshot.check_handle(&handle).map_err(Error)?;

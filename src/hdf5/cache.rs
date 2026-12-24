@@ -70,11 +70,11 @@ impl CachedReader {
         if budget > usize::try_from(4_u64 * 1024 * 1024 * 1024).unwrap_or(usize::MAX) {
             return Err(Error("decoded-frame cache exceeds 4 GiB".into()));
         }
-        let path = std::fs::canonicalize(path).map_err(|e| Error(e.to_string()))?;
+        let path = crate::source::canonicalize_existing(path).map_err(|e| Error(e.to_string()))?;
         let identity = stamp(&path)?;
         let reader = Reader::open(&path, dataset, limits)?;
         if budget > 0 {
-            let actual = std::fs::canonicalize(reader.dataset.filename())
+            let actual = crate::source::canonicalize_existing(reader.dataset.filename())
                 .map_err(|e| Error(e.to_string()))?;
             if actual != path || super::external_count(&reader.dataset.dcpl()?)? != 0 {
                 return Err(Error(

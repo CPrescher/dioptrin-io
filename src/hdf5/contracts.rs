@@ -89,7 +89,8 @@ impl SourceContracts {
         let choices: Vec<_> = choices
             .iter()
             .map(|c| FileChoice {
-                owner: std::fs::canonicalize(&c.owner).unwrap_or_else(|_| c.owner.clone()),
+                owner: crate::source::canonicalize_existing(&c.owner)
+                    .unwrap_or_else(|_| c.owner.clone()),
                 stored_filename: c.stored_filename.clone(),
                 actual_file: c.actual_file.clone(),
             })
@@ -396,7 +397,9 @@ impl Walker<'_> {
                 for p in self.plans {
                     let same_owner = match &p.source_file {
                         None => source == 0,
-                        Some(f) => std::fs::canonicalize(f).is_ok_and(|p| p == owner),
+                        Some(f) => {
+                            crate::source::canonicalize_existing(f).is_ok_and(|p| p == owner)
+                        }
                     };
                     if same_owner
                         && p.dataset == path

@@ -218,7 +218,9 @@ pub(crate) fn capture_reader(
     {
         return Err(Error("transport limits must be positive and finite".into()));
     }
-    let origin = origin.map(std::fs::canonicalize).transpose()?;
+    let origin = origin
+        .map(crate::source::canonicalize_existing)
+        .transpose()?;
     if origin.as_ref().is_some_and(|p| !p.is_dir()) {
         return Err(Error("stream origin must be a directory".into()));
     }

@@ -168,7 +168,7 @@ pub(super) fn matches(
 ) -> Result<bool, Error> {
     let owner_matches = match &plan.source_file {
         None => owner.is_root,
-        Some(path) => std::fs::canonicalize(path)? == owner.file,
+        Some(path) => crate::source::canonicalize_existing(path)? == owner.file,
     };
     Ok(owner_matches
         && plan.dataset == owner.dataset

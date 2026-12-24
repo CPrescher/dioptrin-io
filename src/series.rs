@@ -436,7 +436,7 @@ where
             ));
         }
         for (file, tracked) in self.files.iter().zip(&self.tracked) {
-            if std::fs::canonicalize(&file.path)? != tracked.sources[0].path {
+            if crate::source::canonicalize_existing(&file.path)? != tracked.sources[0].path {
                 return Err(wrapped::Error("series path binding changed".into()));
             }
             for source in &tracked.sources {
