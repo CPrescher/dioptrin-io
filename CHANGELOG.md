@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 0.4.5 — 2026-12-24 (Rust source)
+
+- Fall back gracefully on Windows mapped network and virtual drives that reject
+  128-bit `FileIdInfo` handle queries or `GetFinalPathNameByHandleW`
+  canonicalization with unsupported-query errors (such as `os error 87`,
+  `ERROR_INVALID_PARAMETER`).
+  - `src/source.rs` now uses `WindowsFileId` (`Id128` -> `Id64` via
+    `GetFileInformationByHandle` -> `Unavailable`) for file identity checks
+    while propagating real I/O errors.
+  - Added `canonicalize_existing` (falling back to lexical absolute
+    normalization on Windows error codes `1`, `50`, `58`, `87`, `120`, `124`,
+    and `1005` only after `std::fs::metadata(path)` succeeds) and routed all
+    remaining `std::fs::canonicalize` call sites through it.
+
 ## 0.4.4 — 2026-11-29 (Rust source)
 
 - Default missing `PhotometricInterpretation` (TIFF tag 262) on single-channel

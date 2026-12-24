@@ -1,9 +1,11 @@
 # Source release and Rust desktop consumption
 
-The current Rust source release is `v0.4.4`. It defaults missing
-`PhotometricInterpretation` on single-channel scalar TIFFs to `BlackIsZero`
-(legacy PerkinElmer XRD frames) in addition to `v0.4.3`'s signed-TIFF handling
-for Varex ngMultiXRD; see the changelog. The Python
+The current Rust source release is `v0.4.5`. It adds Windows mapped network
+and virtual drive fallbacks for unsupported `FileIdInfo` handle queries and
+`GetFinalPathNameByHandleW` canonicalization (such as `os error 87`), in
+addition to `v0.4.4`'s missing `PhotometricInterpretation` default for
+single-channel scalar TIFFs and `v0.4.3`'s signed-TIFF handling for Varex
+ngMultiXRD; see the changelog. The Python
 0.4.2 distribution bundles Rust reader 0.4.2. The indexed/fused HDF5 reader uses the
 [qualified codec defaults](PERFORMANCE.md#lz4-defaults-fallback-and-override),
 retaining Rust overrides and resource-limit fallback. Performance benchmarks
@@ -21,7 +23,7 @@ do not retroactively change the original `v0.1.0` archives.
 
 ```toml
 [dependencies]
-dioptrin-io = { git = "https://github.com/CPrescher/dioptrin-io.git", tag = "v0.4.4", features = ["wrappers", "hdf5", "jpeg", "jpeg2000", "mar345"] }
+dioptrin-io = { git = "https://github.com/CPrescher/dioptrin-io.git", tag = "v0.4.5", features = ["wrappers", "hdf5", "jpeg", "jpeg2000", "mar345"] }
 ```
 
 Select any additional formats required by the application: `containers`,
@@ -40,7 +42,7 @@ metadata from a separate temporary Cargo project, without a patch section.
 Registry publication is disabled (`publish = false`). Cargo would strip path
 references and select unpatched registry TIFF/fax versions. Publishing patched
 backends or incorporating them differently is a separate packaging task; this
-release does not advertise `dioptrin-io = "0.4.4"` on crates.io.
+release does not advertise `dioptrin-io = "0.4.5"` on crates.io.
 
 ## Runtime and build requirements
 
