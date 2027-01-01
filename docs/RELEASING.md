@@ -6,7 +6,7 @@ and virtual drive fallbacks for unsupported `FileIdInfo` handle queries and
 addition to `v0.4.4`'s missing `PhotometricInterpretation` default for
 single-channel scalar TIFFs and `v0.4.3`'s signed-TIFF handling for Varex
 ngMultiXRD; see the changelog. The Python
-0.4.2 distribution bundles Rust reader 0.4.2. The indexed/fused HDF5 reader uses the
+0.4.5 distribution bundles Rust reader 0.4.5. The indexed/fused HDF5 reader uses the
 [qualified codec defaults](PERFORMANCE.md#lz4-defaults-fallback-and-override),
 retaining Rust overrides and resource-limit fallback. Performance benchmarks
 are manual-only; ordinary release CI checks correctness and packaging.

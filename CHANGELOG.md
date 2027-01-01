@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-## 0.4.5 — 2026-12-24 (Rust source)
+## 0.4.5 — 2026-12-24 (Rust source), 2027-01-01 (Python)
+
+- Align the Python version with the bundled Rust reader. The Python package now
+  also contains the TIFF fixes of 0.4.3 and 0.4.4.
 
 - Fall back gracefully on Windows mapped network and virtual drives that reject
   128-bit `FileIdInfo` handle queries or `GetFinalPathNameByHandleW`

@@ -208,7 +208,7 @@ dependencies = [
 
 [[package]]
 name = "dioptrin-io-python"
-version = "0.4.2"
+version = "0.4.5"
 dependencies = [
  "bytemuck",
  "dioptrin",
